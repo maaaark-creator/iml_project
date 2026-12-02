@@ -1,0 +1,101 @@
+{
+  "test_mean_budget_accuracy": {
+    "image_A_saved": 0.9178888888888889,
+    "temporal_C_saved": 0.9173888888888889,
+    "paired": {
+      "difference_pp": -0.05,
+      "paired_stratified_bootstrap_95pct_ci_pp": [
+        -0.4333333333333333,
+        0.32222222222222213
+      ],
+      "bootstrap_repetitions": 2000,
+      "resampling_unit": "whole drawing, stratified by class"
+    }
+  },
+  "test_budget_accuracy": {
+    "1": {
+      "A": 0.82,
+      "C": 0.8084444444444444
+    },
+    "2": {
+      "A": 0.9244444444444444,
+      "C": 0.9244444444444444
+    },
+    "3": {
+      "A": 0.9544444444444444,
+      "C": 0.9597777777777777
+    },
+    "5": {
+      "A": 0.9726666666666667,
+      "C": 0.9768888888888889
+    },
+    "full": {
+      "A": 0.9775555555555555,
+      "C": 0.9808888888888889
+    }
+  },
+  "test_first_stroke_errors": {
+    "final_errors": 862,
+    "same_drawing_correct_when_complete": 792,
+    "correct_when_complete_fraction_of_early_errors": 0.9187935034802784,
+    "final_errors_image_A_correct": 233,
+    "errors_on_incomplete_drawings": 849,
+    "exact_raster_cross_label_collision_groups": 0,
+    "exact_raster_cross_label_collision_drawings": 0,
+    "collision_note": "Zero collisions does not imply absence of semantic ambiguity; raster equality ignores history at k>1.",
+    "most_common_confusions": [
+      {
+        "true": "自行车",
+        "predicted": "手表",
+        "count": 48
+      },
+      {
+        "true": "手表",
+        "predicted": "自行车",
+        "count": 32
+      },
+      {
+        "true": "剪刀",
+        "predicted": "钥匙",
+        "count": 27
+      },
+      {
+        "true": "雨伞",
+        "predicted": "花",
+        "count": 26
+      },
+      {
+        "true": "自行车",
+        "predicted": "剪刀",
+        "count": 20
+      },
+      {
+        "true": "剪刀",
+        "predicted": "自行车",
+        "count": 20
+      },
+      {
+        "true": "仙人掌",
+        "predicted": "花",
+        "count": 17
+      },
+      {
+        "true": "钥匙",
+        "predicted": "剪刀",
+        "count": 17
+      },
+      {
+        "true": "吉他",
+        "predicted": "钥匙",
+        "count": 16
+      },
+      {
+        "true": "手表",
+        "predicted": "牙刷",
+        "count": 15
+      }
+    ]
+  },
+  "test_first_stroke_high_confidence_errors": 231,
+  "checkpoint_selection_validation_reproduced": "Both saved models exactly reproduce all five recorded validation accuracies."
+}

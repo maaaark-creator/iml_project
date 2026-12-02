@@ -1,0 +1,55 @@
+{
+  "seed": 2026,
+  "categories_file": "selected_categories.txt",
+  "per_class_splits": {
+    "model_train": 1200,
+    "confidence_train": 200,
+    "val_cal": 100,
+    "val_select": 200,
+    "test": 300
+  },
+  "augmentation": {
+    "type": "stroke_deletion_and_geometry",
+    "drop_fraction": 0.35,
+    "deletion_count_rule": "min(T-1, floor(T * drop_fraction + 0.5))",
+    "first_stroke_kept": true,
+    "only_split": "model_train",
+    "views_per_parent_per_epoch": 1,
+    "also_use_clean_trajectory": true,
+    "no_drop_view_allowed": true,
+    "geometric_transform": {
+      "enabled": true,
+      "rotation_degrees": [
+        -10,
+        10
+      ],
+      "translation_canvas_fraction": [
+        -0.05,
+        0.05
+      ],
+      "scale": [
+        0.9,
+        1.1
+      ],
+      "center": [
+        127.5,
+        127.5
+      ],
+      "same_transform_for_all_prefixes": true
+    }
+  },
+  "render": {
+    "size": 64,
+    "margin": 2.0,
+    "line_width": 1.5,
+    "supersample": 4,
+    "coordinate_range": [
+      0,
+      255
+    ],
+    "background": 0,
+    "ink": 1,
+    "normalization": "PNG uint8 / 255 -> float32 [0,1]",
+    "prefix_update": "pixelwise maximum with the next stroke"
+  }
+}

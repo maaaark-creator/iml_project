@@ -1,0 +1,20 @@
+{
+  "encoder_type": "convnext_tiny",
+  "pretrained_weights": "IMAGENET1K_V1",
+  "image_size": 128,
+  "encoder_frame_chunk_size": 8,
+  "encoder_gradient_checkpointing": true,
+  "in_channels": 1,
+  "spatial_grid": 4,
+  "spatial_channels": 32,
+  "temporal_dim": 128,
+  "temporal_layers": 3,
+  "temporal_heads": 4,
+  "temporal_feedforward": 512,
+  "dropout": 0.1,
+  "decoder_hidden": 256,
+  "horizon_embedding_dim": 32,
+  "max_horizon": 3,
+  "num_classes": 15,
+  "target_std_floor": 0.0001
+}

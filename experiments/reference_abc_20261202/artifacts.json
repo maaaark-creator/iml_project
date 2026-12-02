@@ -1,0 +1,50 @@
+{
+  "experiment": "Completed ConvNeXt-Tiny A/B/C run evaluated on 2026-12-02",
+  "dataset_included": false,
+  "weights_included": false,
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "data_fingerprint": {
+    "selected_categories.txt": "d692f4ada5a3a2bbb6194d15300d5bbce120c57fc93910b90c5b8e358bb58133",
+    "configs/dataset.json": "53cf258d7c60b3e349131ad11e5305fc3560f6259b8028696befe3c922a610eb",
+    "configs/model.json": "ad8569a104a13aab473bfa743d752db44b07261aaa1ec44f0c15b58984fae33b",
+    "configs/training.json": "2d12f9c79e17001e64ead8da791fe3f9b6cd02da9d55e48d9654a1e8765fca77",
+    "manifests/confidence_train.ndjson": "ffb55dfa87c9c831d2672e2d7c4e09c80085cd827446151df89a505305a311e3",
+    "manifests/label_map.json": "70efdcc906aff543113b1b517216d9a2265f1cea0a9261514fe665b4076fe364",
+    "manifests/model_train.ndjson": "c5fe3c6e0622557be7084472a409d315e9d00c77dfed32c97f645e2807fc6269",
+    "manifests/test.ndjson": "66752101b8ddd29c2fab10d24c88218f09077cf3e86e7f4d5025b3364e55687c",
+    "manifests/val_cal.ndjson": "7c4a521b79f6d213d9fee3bdf4325af70c59325803204d19b05f57104957ac8f",
+    "manifests/val_select.ndjson": "e2e96ccd82019326cecffe11219e66e66c978d716399ba782075a94768e15c6c"
+  },
+  "stages": {
+    "warmup": {
+      "checkpoint_sha256": "8cdca445deda7790b981dd6e48c6b743a46419be02f4260b4fb6562317ae7f7b",
+      "completed_epochs": 8,
+      "best_epoch": 3,
+      "selection_metric": "loss",
+      "selection_value": 0.26074527227901856
+    },
+    "pretrain": {
+      "checkpoint_sha256": "11d30a7f5389344b57e127455ce7eae573ef4779f72bfebd9c837a99fdf2e70d",
+      "completed_epochs": 20,
+      "best_epoch": 19,
+      "selection_metric": "loss",
+      "selection_value": 0.15296868658867546
+    },
+    "finetune": {
+      "checkpoint_sha256": "b4966498f1ebc3477ff36ec3296dc1aa0e3b939e58a716330a70aea3bdf71fe4",
+      "completed_epochs": 7,
+      "best_epoch": 2,
+      "selection_metric": "mean_budget_accuracy",
+      "selection_value": 0.9136666666666666
+    }
+  }
+}

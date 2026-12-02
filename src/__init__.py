@@ -1,0 +1,1 @@
+"""Early sketch recognition project."""

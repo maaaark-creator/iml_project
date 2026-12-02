@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Training records hash these files byte-for-byte. Preserve the original bytes,
+# including the CRLF in dataset.json, on Windows and Linux checkouts.
+/configs/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/manifests/*.ndjson -text
+/manifests/label_map.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/selected_categories.txt -text

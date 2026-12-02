@@ -1,0 +1,124 @@
+<div id="sketch-order-case">
+  <style>
+    #sketch-order-case { display: grid; gap: calc(var(--font-size-base) * 1); color: var(--foreground); }
+    #sketch-order-case .case-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(var(--font-size-base) * 1); }
+    #sketch-order-case figure { margin: 0; min-width: 0; display: grid; gap: calc(var(--font-size-base) * .5); }
+    #sketch-order-case figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--font-size-base) * .25); }
+    #sketch-order-case canvas { display: block; width: 100%; aspect-ratio: 1; color: var(--foreground); background: var(--muted); }
+    #sketch-order-case .case-heading { padding-right: 95px; overflow-wrap: anywhere; }
+    #sketch-order-case .case-sequence { overflow-wrap: anywhere; }
+    @media(max-width: 440px) { #sketch-order-case .case-pair { grid-template-columns: 1fr; } }
+  </style>
+  <h3 class="case-heading" data-role="heading">逐笔草图：原始与增广</h3>
+  <div class="case-pair">
+    <figure>
+      <figcaption><span>原始轨迹</span><span class="tabular-nums" data-role="original-label"></span></figcaption>
+      <canvas data-role="original-canvas" width="256" height="256" role="img" aria-label="原始草图的累计前缀"></canvas>
+    </figure>
+    <figure>
+      <figcaption><span data-role="augmentation-title">删笔画增广</span><span class="tabular-nums" data-role="augmented-label"></span></figcaption>
+      <canvas data-role="augmented-canvas" width="256" height="256" role="img" aria-label="按保留笔画顺序重新生成的累计前缀"></canvas>
+    </figure>
+  </div>
+  <div class="viz-controls">
+    <button class="btn" type="button" data-role="previous">上一笔</button>
+    <button class="btn btn-primary" type="button" data-role="next">下一笔</button>
+    <span class="text-small tabular-nums" data-role="step-label"></span>
+  </div>
+  <label class="form-label" for="sketch-case-step">原始笔画到达顺序</label>
+  <input class="form-range" id="sketch-case-step" data-role="step" type="range" min="1" max="2" value="1" step="1">
+  <div class="text-small case-sequence" data-role="mapping"></div>
+  <div class="text-small" data-role="geometry"></div>
+  <div class="text-small" aria-live="polite" data-role="current-detail"></div>
+  <script type="application/json" id="sketch-case-data">__CASE_JSON__</script>
+  <script>
+    (() => {
+      const root = document.getElementById('sketch-order-case');
+      const data = JSON.parse(document.getElementById('sketch-case-data').textContent);
+      const find = (role) => root.querySelector('[data-role="' + role + '"]');
+      const original = data.original.drawing;
+      const augmented = data.augmented.drawing;
+      const kept = data.augmented.kept_stroke_indices;
+      const slider = find('step');
+      slider.max = String(original.length);
+      let current = 1;
+      find('heading').textContent = data.original.name_zh + ' / ' + data.original.word + ' · 逐笔前缀';
+      find('augmentation-title').textContent = '删笔约 ' + Math.round(data.augmented.drop_fraction * 100) + '% + 几何增广';
+      const transform = data.augmented.transform;
+      find('geometry').textContent = '旋转 ' + transform.rotation_degrees.toFixed(2) + '° · 平移 ('
+        + transform.translation_canvas_fraction.map(v => (v*100).toFixed(1) + '%').join(', ')
+        + ') · 缩放 ' + transform.scale.toFixed(3) + ' 倍';
+      const removed = data.augmented.dropped_stroke_indices.map(i => i + 1).join('、');
+      find('mapping').textContent = '删除原笔 ' + removed + '；增广顺序：' + kept.map(i => 's' + (i + 1)).join(' → ');
+      const imageCache = new Map();
+      const theme = () => getComputedStyle(root).getPropertyValue('--foreground').trim() || getComputedStyle(root).color;
+      function prefixMask(drawing, count) {
+        const cacheKey = (drawing === original ? 'o' : 'a') + count;
+        if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
+        const cumulative = new Uint8ClampedArray(256 * 256);
+        const scratch = document.createElement('canvas');
+        scratch.width = scratch.height = 256;
+        const ctx = scratch.getContext('2d', {willReadFrequently:true});
+        const map = v => 8 + v * 236 / 255;
+        for (let i = 0; i < count; i++) {
+          ctx.clearRect(0,0,256,256);
+          ctx.strokeStyle = ctx.fillStyle = '#ffffff';
+          ctx.lineWidth = 6; ctx.lineJoin = ctx.lineCap = 'round';
+          const [xs,ys] = drawing[i];
+          if (xs.length === 1) {
+            ctx.beginPath(); ctx.arc(map(xs[0]),map(ys[0]),3,0,Math.PI*2); ctx.fill();
+          } else {
+            ctx.beginPath(); ctx.moveTo(map(xs[0]),map(ys[0]));
+            for (let j = 1; j < xs.length; j++) ctx.lineTo(map(xs[j]),map(ys[j]));
+            ctx.stroke();
+          }
+          const pixels = ctx.getImageData(0,0,256,256).data;
+          for (let p = 0; p < cumulative.length; p++) cumulative[p] = Math.max(cumulative[p], pixels[p*4+3]);
+        }
+        imageCache.set(cacheKey,cumulative);
+        return cumulative;
+      }
+      function draw(canvas, drawing, count) {
+        const mask = prefixMask(drawing,count);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0,0,256,256);
+        ctx.fillStyle = theme();
+        ctx.fillRect(0,0,256,256);
+        const pixels = ctx.getImageData(0,0,256,256);
+        for (let p = 0; p < mask.length; p++) pixels.data[p*4+3] = mask[p];
+        ctx.putImageData(pixels,0,0);
+      }
+      function update(value, persist=false) {
+        current = Math.max(1,Math.min(original.length,Number(value)||1));
+        slider.value = String(current);
+        const count = kept.filter(i => i < current).length;
+        find('original-label').textContent = 't = ' + current + ' / ' + original.length;
+        find('augmented-label').textContent = 't′ = ' + count + ' / ' + augmented.length;
+        find('step-label').textContent = '原笔 ' + current;
+        find('previous').disabled = current === 1;
+        find('next').disabled = current === original.length;
+        find('current-detail').textContent = kept.includes(current-1)
+          ? '原笔 ' + current + ' 保留，成为增广第 ' + count + ' 笔。'
+          : '原笔 ' + current + ' 已删除，增广前缀保持在第 ' + count + ' 步。';
+        draw(find('original-canvas'),original,current);
+        draw(find('augmented-canvas'),augmented,count);
+        if (persist && window.openai?.setWidgetState) {
+          Promise.resolve(window.openai.setWidgetState({
+            modelContent:{key_id:data.original.key_id,word:data.original.word,original_step:current,augmented_step:count},
+            privateContent:{step:current}
+          })).catch(()=>{});
+        }
+      }
+      slider.addEventListener('input',()=>update(slider.value,true));
+      find('previous').addEventListener('click',()=>update(current-1,true));
+      find('next').addEventListener('click',()=>update(current+1,true));
+      window.addEventListener('openai:set_globals',event=>{
+        const state = event.detail?.globals?.widgetState;
+        if (state) update(state.privateContent?.step || state.modelContent?.original_step || current);
+      });
+      const saved = window.openai?.widgetState;
+      update(saved?.privateContent?.step || saved?.modelContent?.original_step || original.length);
+      new MutationObserver(()=>update(current)).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+    })();
+  </script>
+</div>

@@ -1,0 +1,36 @@
+{
+  "seed": 2026,
+  "device": "auto",
+  "torch_num_threads": 2,
+  "batch_size": 4,
+  "accumulation_steps": 8,
+  "epochs": 20,
+  "patience": 5,
+  "log_every_steps": 20,
+  "prefix_budgets": [1, 2, 3, 5],
+  "prefix_weights": [0.7, 0.2, 0.07, 0.03],
+  "augmentation_weight": 0.5,
+  "prediction_weight": 0.2,
+  "count_weight": 0.1,
+  "gradient_clip": 1.0,
+  "weight_decay": 0.01,
+  "optimizer": {
+    "backbone_learning_rate": 0.000003,
+    "existing_learning_rate": 0.00001,
+    "new_learning_rate": 0.0003
+  },
+  "model": {
+    "num_candidates": 6,
+    "future_strokes": 3,
+    "points_per_stroke": 16,
+    "context_dim": 256,
+    "mode_dim": 32,
+    "decoder_dim": 256,
+    "raster_size": 32,
+    "candidate_dim": 128,
+    "coordinate_limit": 1.5,
+    "min_std": 0.02,
+    "max_std": 0.5,
+    "raster_line_sigma": 0.045
+  }
+}

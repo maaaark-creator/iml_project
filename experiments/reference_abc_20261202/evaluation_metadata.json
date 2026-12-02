@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-02T10:59:12+08:00",
+  "device": "cuda",
+  "image_baseline": {
+    "path": "checkpoints/convnext_tiny/warmup/best.pt",
+    "sha256": "8cdca445deda7790b981dd6e48c6b743a46419be02f4260b4fb6562317ae7f7b",
+    "stage": "warmup",
+    "selected_epoch": 3,
+    "selection_metric": "loss",
+    "selection_value": 0.26074527227901856,
+    "completed_epochs": 8,
+    "recorded_validation": {
+      "loss": 0.26074527227901856,
+      "drawings": 3000,
+      "budget_accuracy": {
+        "1": 0.8033333333333333,
+        "2": 0.9123333333333333,
+        "3": 0.9476666666666667,
+        "5": 0.968
+      },
+      "mean_budget_accuracy": 0.9078333333333333,
+      "full_accuracy": 0.9746666666666667,
+      "macro_f1": 0.9747419953346252
+    },
+    "raw_best_score": -0.26074527227901856
+  },
+  "final_model": {
+    "path": "checkpoints/convnext_tiny/finetune/best.pt",
+    "sha256": "b4966498f1ebc3477ff36ec3296dc1aa0e3b939e58a716330a70aea3bdf71fe4",
+    "stage": "finetune",
+    "selected_epoch": 2,
+    "selection_metric": "mean_budget_accuracy",
+    "selection_value": 0.9136666666666666,
+    "completed_epochs": 7,
+    "recorded_validation": {
+      "loss": 0.26941138539339105,
+      "drawings": 3000,
+      "budget_accuracy": {
+        "1": 0.8036666666666666,
+        "2": 0.923,
+        "3": 0.955,
+        "5": 0.973
+      },
+      "mean_budget_accuracy": 0.9136666666666666,
+      "full_accuracy": 0.9816666666666667,
+      "macro_f1": 0.9817146062850952
+    },
+    "raw_best_score": 0.9136666666666666
+  },
+  "primary_endpoint": "Mean accuracy across budgets 1,2,3,5; compare paired whole drawings on held-out test",
+  "limitations": [
+    "A saved epoch 3 was chosen by validation loss, C epoch 2 by mean budget accuracy.",
+    "A is an available image-only baseline, not the classmate model or a matched A-to-C ablation.",
+    "Bootstrap intervals describe drawing sampling, not training-seed uncertainty.",
+    "val_select informed checkpoint selection, so its statistical comparisons are exploratory.",
+    "Human ambiguity cannot be quantified from model error or confidence alone.",
+    "Test weights and analysis endpoints were fixed before this evaluation; no tuning performed."
+  ],
+  "validation_reproduction": "Both saved models exactly reproduce all five recorded validation accuracies."
+}

@@ -1,0 +1,15 @@
+airplane
+banana
+bicycle
+butterfly
+cactus
+fish
+flower
+guitar
+house
+ice cream
+key
+scissors
+toothbrush
+umbrella
+wristwatch

@@ -1,0 +1,113 @@
+{
+  "stage": "warmup",
+  "debug_run": false,
+  "model_config": {
+    "encoder_type": "convnext_tiny",
+    "pretrained_weights": "IMAGENET1K_V1",
+    "encoder_frame_chunk_size": 8,
+    "encoder_gradient_checkpointing": true,
+    "image_size": 128,
+    "in_channels": 1,
+    "cnn_channels": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "normalization_groups": 8,
+    "spatial_grid": 4,
+    "spatial_channels": 32,
+    "temporal_dim": 128,
+    "temporal_layers": 3,
+    "temporal_heads": 4,
+    "temporal_feedforward": 512,
+    "dropout": 0.1,
+    "decoder_hidden": 256,
+    "horizon_embedding_dim": 32,
+    "max_horizon": 3,
+    "num_classes": 15,
+    "target_std_floor": 0.0001
+  },
+  "training_config": {
+    "seed": 2026,
+    "device": "auto",
+    "batch_size": 4,
+    "accumulation_steps": 8,
+    "log_every_steps": 20,
+    "num_workers": 0,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "patience": 5,
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "temporal_regularization": {
+      "alignment_weight": 0.1,
+      "velocity_weight": 0.1,
+      "smoothness_weight": 0.01,
+      "evidence_temperature": 0.25
+    },
+    "validation_budgets": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "warmup": {
+      "epochs": 20,
+      "learning_rate": 0.0003,
+      "backbone_learning_rate": 3e-05
+    },
+    "pretrain": {
+      "epochs": 20,
+      "learning_rate": 0.0003,
+      "backbone_learning_rate": 3e-05,
+      "augmentation_prediction_weight": 0.5
+    },
+    "finetune": {
+      "epochs": 30,
+      "backbone_learning_rate": 1e-05,
+      "temporal_learning_rate": 0.0001,
+      "head_learning_rate": 0.0003,
+      "prediction_weight": 0.1,
+      "augmentation_weight": 0.5,
+      "augmentation_label_smoothing": 0.05
+    }
+  },
+  "torch_version": "2.9.1+cu128",
+  "device": "cuda",
+  "cudnn_tf32": false,
+  "matmul_tf32": false,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "train_drawings": 18000,
+  "validation_drawings": 3000,
+  "init_checkpoint": null,
+  "init_checkpoint_sha256": null,
+  "max_steps": null,
+  "limit_per_class": null,
+  "initialized_modules": [],
+  "data_fingerprint": {
+    "selected_categories.txt": "d692f4ada5a3a2bbb6194d15300d5bbce120c57fc93910b90c5b8e358bb58133",
+    "configs/dataset.json": "53cf258d7c60b3e349131ad11e5305fc3560f6259b8028696befe3c922a610eb",
+    "manifests/model_train.ndjson": "c5fe3c6e0622557be7084472a409d315e9d00c77dfed32c97f645e2807fc6269",
+    "manifests/val_select.ndjson": "e2e96ccd82019326cecffe11219e66e66c978d716399ba782075a94768e15c6c"
+  },
+  "render_config": {
+    "size": 128,
+    "margin": 4.0,
+    "line_width": 3.0,
+    "supersample": 4,
+    "coordinate_range": [
+      0,
+      255
+    ],
+    "background": 0,
+    "ink": 1,
+    "normalization": "PNG uint8 / 255 -> float32 [0,1]",
+    "prefix_update": "pixelwise maximum with the next stroke"
+  },
+  "stage_complete": false,
+  "training_augmentation_enabled": false
+}

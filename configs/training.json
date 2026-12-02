@@ -1,0 +1,35 @@
+{
+  "seed": 2026,
+  "device": "auto",
+  "batch_size": 4,
+  "accumulation_steps": 8,
+  "log_every_steps": 20,
+  "num_workers": 0,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "patience": 5,
+  "horizons": [1, 2, 3],
+  "temporal_regularization": {
+    "alignment_weight": 0.1,
+    "velocity_weight": 0.1,
+    "smoothness_weight": 0.01,
+    "evidence_temperature": 0.25
+  },
+  "validation_budgets": [1, 2, 3, 5],
+  "warmup": {"epochs": 20, "learning_rate": 0.0003, "backbone_learning_rate": 0.00003},
+  "pretrain": {
+    "epochs": 20,
+    "learning_rate": 0.0003,
+    "backbone_learning_rate": 0.00003,
+    "augmentation_prediction_weight": 0.5
+  },
+  "finetune": {
+    "epochs": 30,
+    "backbone_learning_rate": 0.00001,
+    "temporal_learning_rate": 0.0001,
+    "head_learning_rate": 0.0003,
+    "prediction_weight": 0.1,
+    "augmentation_weight": 0.5,
+    "augmentation_label_smoothing": 0.05
+  }
+}
