@@ -1,0 +1,38 @@
+seed: 2026
+
+data:
+  raw_dir: data/raw
+  manifest: data/manifests/manifest.csv
+  categories: selected_categories.txt
+  image_size: 64
+  render_scale: 4
+  line_width: 3
+  margin: 2
+  split_counts_per_class:
+    model_train: 1200
+    confidence_train: 200
+    val_cal: 100
+    val_select: 200
+    test: 300
+
+model:
+  channels: [32, 64, 128]
+  dropout: 0.20
+
+training:
+  epochs: 20
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  patience: 5
+  validation_budgets: [1, 3, 5, 8, 12]
+  checkpoint: checkpoints/baseline_best.pt
+
+evaluation:
+  budgets: [1, 2, 3, 4, 5, 8, 12]
+  threshold_candidates: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
+  dynamic_target_fraction_of_final_accuracy: 0.95
+  output_dir: results/baseline
+  figure_dir: figures/baseline
+

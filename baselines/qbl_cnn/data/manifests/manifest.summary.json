@@ -1,0 +1,30 @@
+{
+  "seed": 2026,
+  "num_categories": 15,
+  "num_drawings": 30000,
+  "categories": [
+    "airplane",
+    "banana",
+    "bicycle",
+    "butterfly",
+    "cactus",
+    "fish",
+    "flower",
+    "guitar",
+    "house",
+    "ice cream",
+    "key",
+    "scissors",
+    "toothbrush",
+    "umbrella",
+    "wristwatch"
+  ],
+  "split_counts": {
+    "model_train": 18000,
+    "confidence_train": 3000,
+    "val_cal": 1500,
+    "val_select": 3000,
+    "test": 4500
+  },
+  "manifest_sha256": "8978a5eb7dd2a87579def73ac8a4191dd6fba81beb28781f0593f4737de29442"
+}

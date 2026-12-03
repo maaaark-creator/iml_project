@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quickdraw-early-recognition"
+version = "0.1.0"
+description = "CS182 baseline for Quick, Draw! recognition from early strokes"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "matplotlib>=3.9,<4",
+  "numpy>=2,<3",
+  "pillow>=11,<13",
+  "pyyaml>=6,<7",
+  "scikit-learn>=1.6,<2",
+  "seaborn>=0.13,<1",
+  "torch>=2.7,<3",
+  "tqdm>=4.67,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
