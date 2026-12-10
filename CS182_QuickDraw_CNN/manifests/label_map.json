@@ -1,0 +1,95 @@
+{
+  "split_seed": 2026,
+  "split_rule": "Per class: sort SHA256(str(seed) + ':' + key_id), then slice in listed split order.",
+  "split_order": [
+    "model_train",
+    "confidence_train",
+    "val_cal",
+    "val_select",
+    "test"
+  ],
+  "per_class_split_counts": {
+    "model_train": 1200,
+    "confidence_train": 200,
+    "val_cal": 100,
+    "val_select": 200,
+    "test": 300
+  },
+  "labels": [
+    {
+      "label_id": 0,
+      "word": "airplane",
+      "name_zh": "飞机"
+    },
+    {
+      "label_id": 1,
+      "word": "banana",
+      "name_zh": "香蕉"
+    },
+    {
+      "label_id": 2,
+      "word": "bicycle",
+      "name_zh": "自行车"
+    },
+    {
+      "label_id": 3,
+      "word": "butterfly",
+      "name_zh": "蝴蝶"
+    },
+    {
+      "label_id": 4,
+      "word": "cactus",
+      "name_zh": "仙人掌"
+    },
+    {
+      "label_id": 5,
+      "word": "fish",
+      "name_zh": "鱼"
+    },
+    {
+      "label_id": 6,
+      "word": "flower",
+      "name_zh": "花"
+    },
+    {
+      "label_id": 7,
+      "word": "guitar",
+      "name_zh": "吉他"
+    },
+    {
+      "label_id": 8,
+      "word": "house",
+      "name_zh": "房子"
+    },
+    {
+      "label_id": 9,
+      "word": "ice cream",
+      "name_zh": "冰淇淋"
+    },
+    {
+      "label_id": 10,
+      "word": "key",
+      "name_zh": "钥匙"
+    },
+    {
+      "label_id": 11,
+      "word": "scissors",
+      "name_zh": "剪刀"
+    },
+    {
+      "label_id": 12,
+      "word": "toothbrush",
+      "name_zh": "牙刷"
+    },
+    {
+      "label_id": 13,
+      "word": "umbrella",
+      "name_zh": "雨伞"
+    },
+    {
+      "label_id": 14,
+      "word": "wristwatch",
+      "name_zh": "手表"
+    }
+  ]
+}

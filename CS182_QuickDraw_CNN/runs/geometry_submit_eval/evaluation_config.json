@@ -1,0 +1,19 @@
+{
+  "checkpoint": "runs\\geometry_submit\\cnn_baseline.pth",
+  "checkpoint_epoch": 9,
+  "architecture": "geometry",
+  "smoke": false,
+  "threshold": 0.96,
+  "match_budget": 3,
+  "validation_target_mean_strokes": 2.5986666666666665,
+  "validation_adaptive_mean_strokes": 2.5693333333333332,
+  "test_size": 4500,
+  "examples": [
+    "correct_early_6081131508137984.png",
+    "correct_early_6570237921067008.png",
+    "correct_early_4857507304439808.png",
+    "premature_error_5742054564954112.png",
+    "premature_error_5590421864448000.png",
+    "premature_error_6255900304080896.png"
+  ]
+}

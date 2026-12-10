@@ -1,0 +1,13 @@
+{
+  "data": "C:\\Users\\wangh\\Desktop\\CS182_QuickDraw_CNN\\data",
+  "mode": "baseline",
+  "architecture": "geometry",
+  "epochs": 10,
+  "late_lr": 0.0003,
+  "batch_size": 128,
+  "seed": 2026,
+  "smoke": false,
+  "output": "runs\\geometry_submit",
+  "device": "cpu",
+  "effective_epochs": 10
+}
